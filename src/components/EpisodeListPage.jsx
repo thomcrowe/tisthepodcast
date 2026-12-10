@@ -162,6 +162,16 @@ export async function EpisodeListPage({ page }) {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm text-slate-600">
+              Settling arguments this season:{' '}
+              <Link href="/is-it-a-christmas-movie/love-actually" className="font-bold text-pink-600 hover:text-pink-700">Is Love Actually a Christmas movie?</Link>
+              {' '}(yes),{' '}
+              <Link href="/is-it-a-christmas-movie/lethal-weapon" className="font-bold text-pink-600 hover:text-pink-700">Is Lethal Weapon?</Link>
+              {' '}(no), plus{' '}
+              <Link href="/christmas-episodes/the-office" className="font-bold text-pink-600 hover:text-pink-700">every Office Christmas episode</Link>
+              {' '}and{' '}
+              <Link href="/christmas-episodes/family-guy" className="font-bold text-pink-600 hover:text-pink-700">all 11 Family Guy Christmas episodes</Link>.
+            </p>
           </nav>
         )}
       </Container>

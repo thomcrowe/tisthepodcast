@@ -319,6 +319,16 @@ export default function UnderratedChristmasMoviesPage() {
               episodes since 2017. Every single one is logged on the Watch List — including
               dozens more hidden gems.
             </p>
+            <p className="text-base text-slate-600 mb-4">
+              Rather argue than discover? We&apos;ve ruled that{' '}
+              <Link href="/is-it-a-christmas-movie/love-actually" className="font-semibold text-pink-600 hover:text-pink-700">Love Actually is a Christmas movie</Link>
+              , that{' '}
+              <Link href="/is-it-a-christmas-movie/lethal-weapon" className="font-semibold text-pink-600 hover:text-pink-700">Lethal Weapon isn&apos;t</Link>
+              , and we&apos;ve scored{' '}
+              <Link href="/christmas-episodes/the-office" className="font-semibold text-pink-600 hover:text-pink-700">all seven Office Christmas episodes</Link>
+              {' '}and{' '}
+              <Link href="/christmas-episodes/family-guy" className="font-semibold text-pink-600 hover:text-pink-700">all 11 from Family Guy</Link>.
+            </p>
             <Link
               href="/the-watch-list"
               className="inline-flex items-center gap-2 rounded-lg bg-pink-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-pink-700 transition-colors"

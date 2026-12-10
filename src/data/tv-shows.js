@@ -17,6 +17,10 @@
 //   complete      true when our notes say we covered all of the show's
 //                 Christmas episodes — enables "(Full List)" in titles.
 //   intro         Short intro for the landing page, written in the show's voice.
+//   seo           Optional overrides for the landing page:
+//                   { title, description, h1, answer, faqs: [{ q, a }] }
+//                 title is the full <title> (brand included); answer is the
+//                 40–60 word direct answer shown above the intro.
 //   coverage      One entry per podcast episode:
 //                   { id, part?, title?, episodes: [{ season, episode, title, airYear? }] }
 //                 season/episode may be null when the notes only name the title.
@@ -102,6 +106,32 @@ export const TV_SHOWS = [
     complete: true,
     intro:
       "Party Planning Committee, assemble. Dunder Mifflin's Christmas parties gave us Yankee swaps, Benihana waitresses, and Meredith on fire — and the elves have covered all of them, first in 2018 and again via the extended Superfan cuts.",
+    seo: {
+      title: 'All 7 The Office Christmas Episodes | Tis the Podcast',
+      description:
+        'Every Office Christmas episode, from "Christmas Party" to "Dwight Christmas," in season order, plus the four episodes where we argue about all seven.',
+      h1: 'The Office Christmas Episodes: All 7',
+      answer:
+        'The Office has seven Christmas episodes: "Christmas Party" (S2E10), "A Benihana Christmas" (S3E10–11), "Moroccan Christmas" (S5E11), "Secret Santa" (S6E13), "Classy Christmas" (S7E11–12), "Christmas Wishes" (S8E10), and "Dwight Christmas" (S9E9). We\'ve covered all seven twice, Superfan extended cuts included, and yes, we have opinions about every Yankee swap.',
+      faqs: [
+        {
+          q: 'How many Christmas episodes does The Office have?',
+          a: 'Seven: "Christmas Party" (Season 2), "A Benihana Christmas" (Season 3), "Moroccan Christmas" (Season 5), "Secret Santa" (Season 6), "Classy Christmas" (Season 7), "Christmas Wishes" (Season 8), and "Dwight Christmas" (Season 9).',
+        },
+        {
+          q: 'Which Office Christmas episodes are two-parters?',
+          a: '"A Benihana Christmas" (S3E10–11) and "Classy Christmas" (S7E11–12) both aired as double-length episodes, so budget an hour for each.',
+        },
+        {
+          q: 'Which seasons of The Office have no Christmas episode?',
+          a: 'Seasons 1 and 4. Season 1 was a six-episode spring run, and Season 4 skipped Christmas during the 2007–08 writers\' strike. Every other season gets one.',
+        },
+        {
+          q: 'Has Tis the Podcast covered every Office Christmas episode?',
+          a: 'Twice. We did all seven in one episode in 2018, then came back for a three-part rewatch of the Superfan extended editions. Every one is linked below.',
+        },
+      ],
+    },
     coverage: [
       {
         id: 'happy-birthday-jesus-sorry-your-partys-so-lame',
@@ -114,9 +144,12 @@ export const TV_SHOWS = [
         title: 'The Office Christmas Episodes Revisited, Part 1',
         part: 'Revisited, Part 1 (Superfan extended editions)',
         episodes: [
-          { season: 2, episode: null, title: 'Christmas Party' },
-          { season: null, episode: null, title: 'A Benihana Christmas' },
-          { season: null, episode: null, title: 'Moroccan Christmas' },
+          // Season/episode numbers for the Office entries come from NBC's
+          // episode list (nbc.com/nbc-insider/the-office-christmas-episodes-list),
+          // added at the host's request (the notes give seasons at most).
+          { season: 2, episode: 10, title: 'Christmas Party' },
+          { season: 3, episode: '10–11', title: 'A Benihana Christmas' },
+          { season: 5, episode: 11, title: 'Moroccan Christmas' },
         ],
       },
       {
@@ -124,8 +157,8 @@ export const TV_SHOWS = [
         title: 'The Office Christmas Episodes Revisited, Part 2',
         part: 'Revisited, Part 2',
         episodes: [
-          { season: 6, episode: null, title: 'Secret Santa' },
-          { season: 7, episode: null, title: 'Classy Christmas' },
+          { season: 6, episode: 13, title: 'Secret Santa' },
+          { season: 7, episode: '11–12', title: 'Classy Christmas' },
         ],
       },
       {
@@ -133,14 +166,13 @@ export const TV_SHOWS = [
         title: 'The Office Christmas Episodes Revisited, Part 3',
         part: 'Revisited, Part 3',
         episodes: [
-          { season: 8, episode: null, title: 'Christmas Wishes' },
-          { season: 9, episode: null, title: 'Dwight Christmas' },
+          { season: 8, episode: 10, title: 'Christmas Wishes' },
+          { season: 9, episode: 9, title: 'Dwight Christmas' },
         ],
       },
     ],
     gaps: [
       'The 2018 episode notes say "all seven Christmas episodes" but do not list them.',
-      'Revisited episodes give season numbers only (no episode numbers); Benihana/Moroccan have neither.',
     ],
   },
   {
@@ -325,13 +357,45 @@ export const TV_SHOWS = [
     complete: true,
     intro:
       "Quahog does Christmas loudly. Thom and Anthony took on every Family Guy Christmas episode across two marathon installments — scores out of ten, cutaways included.",
+    seo: {
+      title: 'Family Guy Christmas Episodes List: All 11 | Tis the Podcast',
+      description:
+        'All 11 Family Guy Christmas episodes, from "A Very Special Family Guy Freakin\' Christmas" to "Christmas Crime," scored out of ten. Cutaways included.',
+      h1: 'Family Guy Christmas Episodes: All 11',
+      answer:
+        'Family Guy has 11 Christmas episodes, and Thom and Anthony scored every one out of ten. They run from "A Very Special Family Guy Freakin\' Christmas" (S3E16), a perfect 10 from both, through "Road to the North Pole" (S9E7) and "Christmas Crime" (S20E10), to "Return of the King of Queens" (S22E9). The low point? "The 2,000-Year-Old Virgin" (S13E6) got a zero.',
+      faqs: [
+        {
+          q: 'How many Christmas episodes does Family Guy have?',
+          a: 'Eleven through Season 22, from "A Very Special Family Guy Freakin\' Christmas" (S3E16) to "Return of the King of Queens" (S22E9). We covered all of them across two episodes.',
+        },
+        {
+          q: 'What is the best Family Guy Christmas episode?',
+          a: 'The first one. "A Very Special Family Guy Freakin\' Christmas" (S3E16) got a perfect 10 from both Thom and Anthony, and nothing else in Part 1 matched it. "Road to the North Pole" (S9E7) came closest with a 9 and an 8.',
+        },
+        {
+          q: 'What is the worst Family Guy Christmas episode?',
+          a: '"The 2,000-Year-Old Virgin" (S13E6). One of us gave it a flat zero; the other gave it a 4 and got a "How dare you, sir?" for his trouble.',
+        },
+        {
+          q: 'Is "Road to the North Pole" a Christmas episode?',
+          a: 'Very much so. Stewie and Brian\'s trip to Santa\'s workshop is Season 9, Episode 7, a full-blown musical road episode, and it scored a 9 and an 8 on our show.',
+        },
+      ],
+    },
     coverage: [
       {
         id: 'merry-christmas-to-all-and-to-all-shut-the-hell-up-family-guy-pt-1',
         part: 'Part 1: the first six Christmas episodes',
         episodes: [
-          { season: null, episode: null, title: "A Very Special Family Guy Freakin' Christmas" },
-          { season: null, episode: null, title: 'How the Griffin Stole Christmas' },
+          // Titles and order from the episode recording (the notes only name two).
+          // Numbers as said on air, except S3E16, which is from the episode guide.
+          { season: 3, episode: 16, title: "A Very Special Family Guy Freakin' Christmas" },
+          { season: 9, episode: 7, title: 'Road to the North Pole' },
+          { season: 11, episode: 8, title: 'Jesus, Mary and Joseph!' },
+          { season: 12, episode: 8, title: 'Christmas Guy' },
+          { season: 13, episode: 6, title: 'The 2,000-Year-Old Virgin' },
+          { season: 15, episode: 9, title: 'How the Griffin Stole Christmas' },
         ],
       },
       {
@@ -346,7 +410,7 @@ export const TV_SHOWS = [
         ],
       },
     ],
-    gaps: ['Part 1 notes say six episodes but only name two, with no season/episode numbers.'],
+    gaps: [],
   },
   {
     slug: 'frasier',

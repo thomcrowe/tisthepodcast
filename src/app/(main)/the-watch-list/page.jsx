@@ -84,7 +84,14 @@ export default async function TheWatchListPage() {
             This is the living record of everything we&apos;ve watched and debated:{' '}
             <strong>{items.length} titles</strong> and counting. Use it as your
             Christmas movie guide, your watchlist, or your ammunition the next
-            time someone argues Die Hard isn&apos;t a Christmas movie.
+            time someone argues Die Hard isn&apos;t a Christmas movie. (Same goes for{' '}
+            <Link href="/is-it-a-christmas-movie/love-actually" className="font-semibold text-pink-600 hover:text-pink-700">Love Actually</Link>
+            , which is, and{' '}
+            <Link href="/is-it-a-christmas-movie/lethal-weapon" className="font-semibold text-pink-600 hover:text-pink-700">Lethal Weapon</Link>
+            , which isn&apos;t.) Here for TV? Jump to{' '}
+            <Link href="/christmas-episodes/the-office" className="font-semibold text-pink-600 hover:text-pink-700">The Office Christmas episodes</Link>
+            {' '}or{' '}
+            <Link href="/christmas-episodes/family-guy" className="font-semibold text-pink-600 hover:text-pink-700">Family Guy Christmas episodes</Link>.
           </p>
           <p className="mt-2 text-xs text-slate-400">
             Last updated: {lastUpdated}

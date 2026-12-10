@@ -29,13 +29,13 @@ export async function generateMetadata({ params }) {
   const show = getShowBySlug(slug)
   if (!show || !show.landingPage) return {}
 
-  const title = pageTitle(show)
+  const title = show.seo?.title ?? pageTitle(show)
   const n = countEpisodes(show)
-  const description = `${show.complete ? 'Every' : 'The'} ${show.name} Christmas episode${show.complete ? '' : 's'} we've covered${n ? `, with season and episode numbers` : ''}, plus the ${show.coverage.length} Tis the Podcast episodes where we review them.`.slice(0, 155)
+  const description = show.seo?.description ?? `${show.complete ? 'Every' : 'The'} ${show.name} Christmas episode${show.complete ? '' : 's'} we've covered${n ? `, with season and episode numbers` : ''}, plus the ${show.coverage.length} Tis the Podcast episodes where we review them.`.slice(0, 155)
   const url = `${SITE_URL}/christmas-episodes/${show.slug}`
 
   return {
-    title,
+    title: show.seo?.title ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -84,6 +84,19 @@ export default async function ShowChristmasEpisodesPage({ params }) {
   }
   itemListLd.numberOfItems = position
 
+  const faqs = show.seo?.faqs ?? []
+  const faqLd = faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null
+
   return (
     <>
       <JsonLd data={breadcrumbLd([
@@ -94,6 +107,7 @@ export default async function ShowChristmasEpisodesPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
       />
+      {faqLd && <JsonLd data={faqLd} />}
       <article className="py-16 lg:py-36">
         <Container>
           <header className="mb-10">
@@ -104,8 +118,11 @@ export default async function ShowChristmasEpisodesPage({ params }) {
               · Tis the Podcast
             </p>
             <h1 className="text-4xl font-bold leading-tight text-slate-900">
-              {show.name} {show.holiday} Episodes
+              {show.seo?.h1 ?? `${show.name} ${show.holiday} Episodes`}
             </h1>
+            {show.seo?.answer && (
+              <p className="mt-5 max-w-3xl text-xl leading-8 text-slate-800">{show.seo.answer}</p>
+            )}
             {show.intro && (
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{show.intro}</p>
             )}
@@ -157,6 +174,20 @@ export default async function ShowChristmasEpisodesPage({ params }) {
               )
             })}
           </div>
+
+          {faqs.length > 0 && (
+            <section className="mt-16 max-w-3xl">
+              <h2 className="text-xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
+              <dl className="space-y-6">
+                {faqs.map((faq) => (
+                  <div key={faq.q} className="border-l-2 border-slate-200 pl-5">
+                    <dt className="font-bold text-slate-900 mb-1">{faq.q}</dt>
+                    <dd className="text-slate-600 leading-relaxed">{faq.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
 
           <div className="mt-16 rounded-lg border border-slate-200 bg-slate-50 px-5 py-4">
             <Link href="/christmas-episodes" className="font-bold text-pink-600 hover:text-pink-700">

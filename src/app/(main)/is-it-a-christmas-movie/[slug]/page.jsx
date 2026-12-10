@@ -49,7 +49,9 @@ const VERDICT_CONFIG = {
 
 // "Is [Movie] a Christmas Movie? Our Verdict | Tis the Podcast" — one brand
 // mention. Very long film names drop "Our Verdict" to stay near 60 chars.
+// An article's own seoTitle (≤60 chars, written per page) wins.
 function buildTitle(article) {
+  if (article.seoTitle) return article.seoTitle
   const full = `Is ${article.film} a Christmas Movie? Our Verdict | Tis the Podcast`
   if (full.length <= 70) return full
   return `Is ${article.film} a Christmas Movie? | Tis the Podcast`

@@ -439,6 +439,13 @@ export default function BestChristmasMoviesPage() {
               over 200 Christmas movies, TV specials, and holiday episodes since 2017.
               Every single one is logged on the Watch List.
             </p>
+            <p className="text-base text-slate-600 mb-4">
+              More of a TV person? Start with{' '}
+              <Link href="/christmas-episodes/the-office" className="font-semibold text-pink-600 hover:text-pink-700">every Office Christmas episode</Link>
+              {' '}(all seven, Yankee swaps included) or{' '}
+              <Link href="/christmas-episodes/family-guy" className="font-semibold text-pink-600 hover:text-pink-700">all 11 Family Guy Christmas episodes</Link>
+              , scored out of ten.
+            </p>
             <Link
               href="/the-watch-list"
               className="inline-flex items-center gap-2 rounded-lg bg-pink-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-pink-700 transition-colors"
