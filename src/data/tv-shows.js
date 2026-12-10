@@ -363,7 +363,7 @@ export const TV_SHOWS = [
         'All 11 Family Guy Christmas episodes, from "A Very Special Family Guy Freakin\' Christmas" to "Christmas Crime," scored out of ten. Cutaways included.',
       h1: 'Family Guy Christmas Episodes: All 11',
       answer:
-        'Family Guy has 11 Christmas episodes, and Thom and Anthony scored every one out of ten. They run from "A Very Special Family Guy Freakin\' Christmas" (S3E16), a perfect 10 from both, through "Road to the North Pole" (S9E7) and "Christmas Crime" (S20E10), to "Return of the King of Queens" (S22E9). The low point? "The 2,000-Year-Old Virgin" (S13E6) got a zero.',
+        'Family Guy has 11 Christmas episodes, and Thom and Anthony scored every one out of ten. They run from "A Very Special Family Guy Freakin\' Christmas" (S3E16), a perfect 10 from both, through "Road to the North Pole" (S9E7) and "Christmas Crime" (S20E10), to "Return of the King of Queens" (S22E9). Low point: "The 2,000-Year-Old Virgin" (S13E6) got a zero.',
       faqs: [
         {
           q: 'How many Christmas episodes does Family Guy have?',
